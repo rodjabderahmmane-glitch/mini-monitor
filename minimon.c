@@ -17,11 +17,48 @@ int main(){
  }
  printf("the memory informations: \n");
  for (int o = 0 ; o <= 2 ; o++){
-    printf("\n%s" ,mems[o] ); 
+    printf("%s" ,mems[o] ); 
  }
 
   fclose(mem);
 
+  FILE *cpuinfo = fopen("\\proc\\cpuinfo" , "r");
+  if (cpuinfo == NULL)  {
+    perror("fopen");
+    return 1;
+  }
+  char cpu[500][100] = {0};
+  i = 0;
+  while(i < 10 && fgets(cpu[i] , sizeof(cpu[i]) , cpuinfo ) != NULL){
+    i++;
+  }
+  for(int x = 0 ; x <= 10 ; x++){
+    if(strstr(cpu[x] , "model name") != NULL ||  strstr(cpu[x] , "cpu cores") != NULL){
+        printf("\ncpu info: %s" , cpu[x]);
+    }
+  } 
 
+
+  fclose(cpuinfo);
   
-}
+  
+  FILE *runtime = fopen("\\proc\\cpuinfo" , "r");
+  if (runtime == NULL)  {
+    perror("fopen");
+    return 1;
+  }
+  char run[100] = {0};
+  i = 0;
+  while(i < 10 && fgets(run[i] , sizeof(run[i]) , runtime ) != "."){
+    i++;
+  }
+
+  printf("the system is runing for %s" ,  run);
+  fclose(cpuinfo);   
+
+
+
+
+  } 
+
+
