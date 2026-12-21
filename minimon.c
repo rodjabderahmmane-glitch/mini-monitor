@@ -20,9 +20,9 @@ int main(){
     printf("%s" ,mems[o] ); 
  }
 
-  fclose(mem);
+  
 
-  FILE *cpuinfo = fopen("\\proc\\cpuinfo" , "r");
+  FILE *cpuinfo = fopen("C:\\Users\\abdou\\Desktop\\mini hardwar monitoring for linux\\fake_cpuinfo.txt" , "r");
   if (cpuinfo == NULL)  {
     perror("fopen");
     return 1;
@@ -39,24 +39,29 @@ int main(){
   } 
 
 
-  fclose(cpuinfo);
   
   
-  FILE *runtime = fopen("\\proc\\cpuinfo" , "r");
+  
+  FILE *runtime = fopen("C:\\Users\\abdou\\Desktop\\mini hardwar monitoring for linux\\run.txt" , "r");
   if (runtime == NULL)  {
     perror("fopen");
     return 1;
   }
-  char run[100] = {0};
+  char run[100];
   i = 0;
-  while(i < 10 && fgets(run[i] , sizeof(run[i]) , runtime ) != "."){
+  while(i < 10 && fgets(run , sizeof(run) , runtime ) != NULL){
     i++;
   }
-
-  printf("the system is runing for %s" ,  run);
+  i = 0;
+  printf("the system is runing for: ");
+  while(run[i] != '.'){
+    printf("%c" ,  run[i]);
+    i++;
+  }
+  
   fclose(cpuinfo);   
-
-
+  fclose(cpuinfo);
+  fclose(mem);
 
 
   } 
