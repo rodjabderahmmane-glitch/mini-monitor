@@ -5,7 +5,7 @@
 int main(){
   char free[50] , ava[50];
   char mems[500][100] ={0};
-  FILE *mem = fopen("C:\\Users\\abdou\\Desktop\\mini hardwar monitoring for linux\\fake_meminfo.txt" , "r");
+  FILE *mem = fopen("\\proc\\meminfo.txt" , "r");
   if (mem == NULL)  {
     perror("fopen");
     return 1;
@@ -22,7 +22,7 @@ int main(){
 
   
 
-  FILE *cpuinfo = fopen("C:\\Users\\abdou\\Desktop\\mini hardwar monitoring for linux\\fake_cpuinfo.txt" , "r");
+  FILE *cpuinfo = fopen("\\proc\\cpuinfo.txt" , "r");
   if (cpuinfo == NULL)  {
     perror("fopen");
     return 1;
@@ -42,7 +42,7 @@ int main(){
   
   
   
-  FILE *runtime = fopen("C:\\Users\\abdou\\Desktop\\mini hardwar monitoring for linux\\run.txt" , "r");
+  FILE *runtime = fopen("\\proc\\run.txt" , "r");
   if (runtime == NULL)  {
     perror("fopen");
     return 1;
